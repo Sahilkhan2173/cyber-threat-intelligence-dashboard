@@ -1,0 +1,10 @@
+body { background: #0b0c10; color: #eaf0f1; }
+.navbar-dark { background: #1f2833 !important; }
+.card { background: #1f2833; color: #eaf0f1; border: none; }
+.table { color: #eaf0f1; }
+.table thead { color: #66fcf1; }
+.badge { font-weight: 600; }
+.alert { border: none; }
+.form-control, .form-select { background:#0b0c10; color:#eaf0f1; border-color:#3a3f44; }
+.form-control::placeholder { color: #9aa0a6; }
+.btn-outline-secondary, .btn-outline-primary { border-width: 2px; }

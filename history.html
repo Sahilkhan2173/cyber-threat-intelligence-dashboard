@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">History</h3>
+  <a class="btn btn-outline-secondary" href="{{ url_for('export_csv') }}">Export CSV</a>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Type</th>
+      <th>Value</th>
+      <th>Score</th>
+      <th>Sources</th>
+      <th>Tags</th>
+      <th>Add Tag</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.created_at.strftime('%Y-%m-%d %H:%M:%S') if it.created_at else '' }}</td>
+      <td><span class="badge text-bg-dark">{{ it.type }}</span></td>
+      <td><code>{{ it.value }}</code></td>
+      <td>
+        {% set badge = 'success' %}
+        {% if it.score >= 70 %}{% set badge = 'danger' %}
+        {% elif it.score >= 30 %}{% set badge = 'warning' %}{% endif %}
+        <span class="badge text-bg-{{ badge }}">{{ it.score }}</span>
+      </td>
+      <td>
+        {% for s in (it.sources.split(',') if it.sources else []) %}
+          <span class="badge text-bg-secondary">{{ s }}</span>
+        {% endfor %}
+      </td>
+      <td>
+        {% for t in (it.tags.split(',') if it.tags else []) %}
+          <span class="badge text-bg-info">{{ t }}</span>
+        {% endfor %}
+      </td>
+      <td>
+        <form class="d-flex gap-2" method="post" action="/api/tag/{{ it.id }}" onsubmit="return tagSubmit(event, this)">
+          <input name="tag" class="form-control form-control-sm" placeholder="add tag">
+          <button class="btn btn-sm btn-outline-primary">Add</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+async function tagSubmit(ev, form){
+  ev.preventDefault();
+  const fd = new FormData(form);
+  const res = await fetch(form.action, { method:'POST', body:fd });
+  if(res.ok){ location.reload(); }
+  return false;
+}
+</script>
+{% endblock %}
